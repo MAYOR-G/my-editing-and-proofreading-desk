@@ -306,6 +306,16 @@ export const blog2027SeoGeoPostsPart1: BlogPost[] = [
         description: "Chapter-by-chapter human structural and stylistic editing that respects university ethics rules.",
       },
       {
+        href: "/blog/grant-proposal-editing-2027-nih-nsf-horizon-europe-ukri-guide",
+        label: "2027 Grant Proposal Editing Guide",
+        description: "Navigate NIH NOT-OD-25-132, NSF PAPPG, Horizon Europe, and UKRI AI originality rules.",
+      },
+      {
+        href: "/blog/statement-of-purpose-editing-2027-phd-masters-admissions-guide",
+        label: "2027 Statement of Purpose Editing Guide",
+        description: "Meet Cambridge, Oxford, Stanford, and MIT AI rules for graduate admissions statements.",
+      },
+      {
         href: "/ai-editing-tool",
         label: "Free AI Editing Assistant",
         description: "Test a short passage (up to 1,000 words) for quick first-pass grammar insights before human review.",

@@ -22,7 +22,7 @@ import { SERVICE_OPTIONS, STANDARD_EDITORIAL_RATE } from "@/lib/pricing";
 import { seoServicePages } from "@/lib/seo-service-pages";
 
 export const PRODUCTION_SITE_URL = "https://www.editandproofread.com";
-export const SITE_LAST_MODIFIED = "2026-11-25";
+export const SITE_LAST_MODIFIED = "2026-12-03";
 
 function normalizePath(path = "/") {
   if (!path || path === "/") return "/";
@@ -402,8 +402,16 @@ export function professionalServiceJsonLd() {
   };
 }
 
-export function serviceJsonLd(service: { name: string; description: string; slug: string; path?: string; serviceType?: string }) {
+export function serviceJsonLd(service: {
+  name: string;
+  description: string;
+  slug: string;
+  path?: string;
+  serviceType?: string;
+  rate?: number;
+}) {
   const path = service.path ?? `/services/${service.slug}`;
+  const unitPrice = service.rate ?? STANDARD_EDITORIAL_RATE;
 
   return {
     "@context": "https://schema.org",
@@ -421,10 +429,12 @@ export function serviceJsonLd(service: { name: string; description: string; slug
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
-      price: STANDARD_EDITORIAL_RATE,
+      price: unitPrice,
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: STANDARD_EDITORIAL_RATE,
+        price: unitPrice,
         priceCurrency: "USD",
         unitText: "word",
       },
@@ -463,6 +473,9 @@ export function blogPostingJsonLd(post: {
   excerpt: string;
   slug: string;
   author: string;
+  reviewer?: string;
+  editorialDesk?: string;
+  styleStandards?: string[];
   datePublished: string;
   dateUpdated: string;
   heroImage: string;
@@ -500,12 +513,29 @@ export function blogPostingJsonLd(post: {
     .split(/\s+/)
     .filter(Boolean).length;
 
+  const slugTopic = post.slug.replace(/-/g, " ");
+  const keywordSet = Array.from(
+    new Set(
+      [
+        post.category,
+        slugTopic,
+        ...(post.styleStandards ?? []),
+        "human editing",
+        "proofreading",
+      ].filter((value): value is string => Boolean(value))
+    )
+  );
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: post.title,
-    description: post.excerpt,
-    mainEntityOfPage: url,
+    description: post.metaDescription || post.excerpt,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+    },
     url,
     image: {
       "@type": "ImageObject",
@@ -515,14 +545,30 @@ export function blogPostingJsonLd(post: {
     datePublished: post.datePublished,
     dateModified: post.dateUpdated,
     articleSection: post.category,
-    keywords: [post.category, "editing", "proofreading", "professional editing services"].filter(Boolean),
+    keywords: keywordSet,
     wordCount: wordCount > 0 ? wordCount : undefined,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "article h2", "article section > div > p:first-child"],
+    },
     author: {
       "@type": "Organization",
       "@id": `${siteConfig.siteUrl}/#organization`,
-      name: "My Editing and Proofreading Desk",
+      name: post.author || "My Editing and Proofreading Desk",
       url: `${siteConfig.siteUrl}/editors`,
     },
+    ...(post.reviewer || post.editorialDesk
+      ? {
+          reviewedBy: {
+            "@type": "Organization",
+            name: post.reviewer || post.editorialDesk,
+            url: `${siteConfig.siteUrl}/editors`,
+            parentOrganization: {
+              "@id": `${siteConfig.siteUrl}/#organization`,
+            },
+          },
+        }
+      : {}),
     publisher: {
       "@type": "Organization",
       "@id": `${siteConfig.siteUrl}/#organization`,

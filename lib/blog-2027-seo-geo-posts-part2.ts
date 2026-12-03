@@ -321,7 +321,7 @@ export const blog2027SeoGeoPostsPart2: BlogPost[] = [
     readingTime: "17 min read",
     metaTitle: "2027 Thesis & Dissertation Submission Checklist & Calendar",
     metaDescription:
-      "Actionable 2027 thesis and dissertation submission calendar and formatting checklist for US, UK, Canada, and Australia: margins, front matter, and citations.",
+      "2027 thesis and dissertation submission calendar and formatting checklist for US, UK, Canada, and Australia: margins, front matter, and citations.",
     heroImage: "/images/blog/thesis-proofreading-checklist-hero-v2.png",
     heroImageAlt: "2027 thesis and dissertation submission calendar with formatting checklist for US, UK, Canada, and Australia",
     tableOfContents: [
@@ -978,6 +978,11 @@ export const blog2027SeoGeoPostsPart2: BlogPost[] = [
         href: "/blog/cv-proofreading-checklist",
         label: "Essential CV Proofreading Checklist",
         description: "Quick-reference checklist for catching date, contact, and formatting slips on career documents.",
+      },
+      {
+        href: "/blog/statement-of-purpose-editing-2027-phd-masters-admissions-guide",
+        label: "2027 Statement of Purpose Editing Guide",
+        description: "Align your PhD or Master's statement of purpose with your Academic CV and 2027 AI rules.",
       },
     ],
   },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, webPageJsonLd } from "@/lib/site";
 
 const policySections = [
   {
@@ -40,6 +41,13 @@ export default function EditorialPolicyPage() {
         { name: "Editorial Policy", path: "/editorial-policy" },
       ]}
     >
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/editorial-policy",
+          name: "Editorial Policy for Editing and Proofreading",
+          description: "Read our editorial policy for human review, academic integrity, confidentiality, document handling, AI-assisted tools, scope, and client communication.",
+        })}
+      />
       <section className="bg-canvas px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-4 md:grid-cols-2">

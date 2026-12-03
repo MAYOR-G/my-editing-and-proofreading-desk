@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedAccordion } from "@/components/AnimatedAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { FaqVisual } from "@/components/EditorialVisuals";
 import { faqSections } from "@/lib/content";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, faqPageJsonLd, webPageJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Editing Services FAQs | Common Proofreading Questions",
@@ -13,6 +14,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FaqPage() {
+  const allFaqs = faqSections.flatMap((section) => section.items);
+
   return (
     <PublicPageShell
       eyebrow="Project guidance"
@@ -21,6 +24,16 @@ export default function FaqPage() {
       visual={<FaqVisual />}
       seoPath="/faq"
     >
+      <JsonLd
+        data={[
+          faqPageJsonLd(allFaqs),
+          webPageJsonLd({
+            path: "/faq",
+            name: "Editing Services FAQs | Common Proofreading Questions",
+            description: "Detailed guidance on choosing a service, academic and business editing, pricing, turnaround, privacy, files, delivery, and follow-up.",
+          }),
+        ]}
+      />
       <section className="bg-canvas px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
           <div className="rounded-2xl border border-hairline bg-surface-soft p-6 text-sm leading-7 text-body shadow-[0_18px_60px_rgba(17,17,15,0.035)]">

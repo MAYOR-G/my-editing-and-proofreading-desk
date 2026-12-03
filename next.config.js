@@ -144,6 +144,24 @@ const nextConfig = {
         ],
       },
       {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="alternate"; type="text/plain"; title="LLM Context", </llms-full.txt>; rel="alternate"; type="text/plain"; title="Full Knowledge Bundle", </pricing.md>; rel="alternate"; type="text/markdown"; title="Structured Pricing"',
+          },
+        ],
+      },
+      {
+        source: "/pricing",
+        headers: [
+          {
+            key: "Link",
+            value: '</pricing.md>; rel="alternate"; type="text/markdown"; title="Structured Pricing Data"',
+          },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
           {

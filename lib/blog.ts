@@ -10,6 +10,7 @@ import { eeatAuditBlogPosts } from "@/lib/eeat-audit-blog-posts";
 import { trendingRedditSeoBlogPosts } from "@/lib/trending-reddit-seo-blog-posts";
 import { blog2027SeoGeoPostsPart1 } from "@/lib/blog-2027-seo-geo-posts-part1";
 import { blog2027SeoGeoPostsPart2 } from "@/lib/blog-2027-seo-geo-posts-part2";
+import { blog2027DecemberExpansionPosts } from "@/lib/blog-2027-december-expansion-posts";
 
 export type BlogTextPart =
   | string
@@ -87,6 +88,7 @@ export type BlogPost = {
 const brandAuthor = "My Editing and Proofreading Desk";
 
 const allBlogPosts: BlogPost[] = [
+  ...blog2027DecemberExpansionPosts,
   ...blog2027SeoGeoPostsPart1,
   ...blog2027SeoGeoPostsPart2,
   ...trendingRedditSeoBlogPosts,
@@ -102,14 +104,17 @@ const allBlogPosts: BlogPost[] = [
   {
     title: "Editing vs Proofreading: What Is the Difference?",
     slug: "editing-vs-proofreading",
-    excerpt: "A practical comparison of editing vs proofreading, with clear examples to help you choose the right level of review for your document.",
+    excerpt: "A practical comparison of editing vs proofreading, with clear Track Changes examples to help you choose the right level of human review for your document.",
     category: "Editing services",
     author: brandAuthor,
+    reviewer: "Senior Editorial Standards Board, My Editing and Proofreading Desk",
+    editorialDesk: "Academic & Professional Editorial Desk",
+    styleStandards: ["APA 7th Ed.", "Chicago 17th Ed.", "ACES / EFA Scope Standards"],
     datePublished: "2026-06-22",
-    dateUpdated: "2026-08-10",
-    readingTime: "9 min read",
-    metaTitle: "Editing vs Proofreading: Key Differences Explained",
-    metaDescription: "Compare editing vs proofreading, see what each service fixes, and choose the right human review for academic, business, manuscript, or career writing.",
+    dateUpdated: "2026-12-03",
+    readingTime: "10 min read",
+    metaTitle: "Editing vs Proofreading: Key Differences & Examples",
+    metaDescription: "Compare editing vs proofreading with real Track Changes examples. Learn what copy editing fixes vs final proofreading and pick the right service.",
     heroImage: "/images/blog/editing-vs-proofreading-hero-v2.png",
     heroImageAlt: "Side-by-side documents showing structural editing marks and final proofreading corrections",
     tableOfContents: [
@@ -182,8 +187,15 @@ const allBlogPosts: BlogPost[] = [
           ["Reducing repetition, vague language, and unnecessary qualification"],
           ["Making tone appropriate for an academic, business, publishing, or application audience"],
           ["Checking terminology, headings, and document-wide consistency"],
-          ["Leaving comments where the writer—not the editor—must make the final decision"],
+          ["Leaving comments where the writer, not the editor, must make the final decision"],
         ],
+        trackedChanges: {
+          context: "Same Passage Compared: Copy Editing vs. Final Proofreading",
+          styleStandard: "Chicago 17th Ed. / Academic Clarity",
+          rawDraft: "In the present study it was observed by the authors that their was a noticeable decline in engagement metrics across all three cohorts during the second quarter of observation.",
+          humanRevision: "Across all three cohorts, engagement declined noticeably during the second quarter of observation.",
+          marginComment: "Proofreading fixes only the grammatical error ('their was' -> 'there was'). Editing removes passive padding ('In the present study it was observed by the authors that') and tightens the clause from 29 words to 14 while keeping the exact meaning.",
+        },
       },
       {
         id: "what-proofreading-includes",
@@ -286,6 +298,17 @@ const allBlogPosts: BlogPost[] = [
             " and we’ll help you choose the right level of review.",
           ],
         ],
+        checklist: {
+          title: "6-Point Editing vs. Proofreading Selection Checklist",
+          items: [
+            ["Select Editing if paragraphs feel repetitive, dense, or loosely connected between sections."],
+            ["Select Editing if English is your additional language or your draft was translated from another language."],
+            ["Select Editing if you still need scholarly tone calibration, tighter hedging, or stronger readability."],
+            ["Select Proofreading only after supervisor, co-author, or executive content revisions are completely frozen."],
+            ["Select Proofreading when your main goal is catching remaining typos, punctuation slips, and layout inconsistencies."],
+            ["Note: under our Unified Academic Rate policy, Proofreading and Editing share the same $0.022 to $0.038/word curve, so choose the depth your draft actually needs."],
+          ],
+        },
       },
     ],
     faq: [
@@ -349,11 +372,14 @@ const allBlogPosts: BlogPost[] = [
     excerpt: "Use this PhD thesis proofreading checklist to review cross-chapter consistency, research questions, terminology, tables, figures, references, front matter, appendices, and the final repository file.",
     category: "PhD thesis proofreading",
     author: brandAuthor,
+    reviewer: "Doctoral Examination & Deposit Review Board, My Editing and Proofreading Desk",
+    editorialDesk: "Doctoral Thesis & Dissertation Review Desk",
+    styleStandards: ["APA 7th Ed.", "Chicago 17th Ed.", "Harvard", "ProQuest / ETD Standards"],
     datePublished: "2026-06-22",
-    dateUpdated: "2026-08-10",
+    dateUpdated: "2026-12-03",
     readingTime: "12 min read",
     metaTitle: "PhD Thesis Proofreading Checklist for Final Submission",
-    metaDescription: "Use this PhD thesis proofreading checklist to review research questions, terminology, tables, figures, references, appendices, and final PDF submission.",
+    metaDescription: "Use this PhD thesis proofreading checklist to verify research questions, terminology, tables, figures, references, appendices, and final PDF deposit.",
     heroImage: "/images/blog/thesis-proofreading-checklist-hero-v2.png",
     heroImageAlt: "Thesis, proofreading checklist, reference pages, figures, and final PDF arranged for submission review",
     tableOfContents: [
@@ -479,6 +505,13 @@ const allBlogPosts: BlogPost[] = [
           ["Check that chapter introductions and conclusions describe what the chapter actually contains."],
           ["Search the full document for old terminology, discarded chapter titles, and outdated research questions."],
         ],
+        trackedChanges: {
+          context: "PhD Thesis Chapter 1 vs. Chapter 5 Cross-Chapter Drift Fix",
+          styleStandard: "Doctoral Consistency & Hedging Audit",
+          rawDraft: "As shown in Table 4.1 (N = 64), the qualitative findings prove that all three research questions are fully answered by the institutional model.",
+          humanRevision: "As summarised in Table 4.2 (N = 58 after attrition), the qualitative findings address Research Questions 1 and 2 and indicate partial support for the institutional model under Research Question 3.",
+          marginComment: "Reconciled sample size (N = 58 in Chapter 3 Methods vs. outdated N = 64 draft note), corrected table callout after inserting Table 4.1 during revision, and replaced overclaimed 'prove' with calibrated doctoral hedging.",
+        },
       },
       {
         id: "tables-and-figures",
@@ -592,6 +625,18 @@ const allBlogPosts: BlogPost[] = [
             " can review grammar, structure, clarity, formatting, and final presentation.",
           ],
         ],
+        checklist: {
+          title: "7-Point Final PhD Thesis Deposit Gate",
+          items: [
+            ["Confirm identical research-question wording across the Abstract, Introduction, Discussion, and Conclusion."],
+            ["Verify every sample size, acronym, and variable label matches across Chapters 1 through 6 and all tables."],
+            ["Run a 1-to-1 audit between in-text citations and the final bibliography (zero orphans or missing years)."],
+            ["Refresh Word fields for Table of Contents, List of Tables, List of Figures, and cross-references."],
+            ["Verify Roman numeral front matter transitions cleanly into Arabic page 1 at Chapter 1."],
+            ["Inspect the final exported PDF/A file for embedded fonts, legible high-DPI figures, and clean bookmarks."],
+            ["Archive both the final Track Changes history and the locked deposit PDF before repository upload."],
+          ],
+        },
       },
     ],
     faq: [
@@ -968,14 +1013,17 @@ const allBlogPosts: BlogPost[] = [
   {
     title: "How Much Does Proofreading Cost? Rates & Calculator Guide",
     slug: "how-much-does-proofreading-cost",
-    excerpt: "See how this desk calculates proofreading cost from service selection, word count, and turnaround, including the minimum order, service charge, and custom-review threshold.",
+    excerpt: "See how proofreading cost per word and per 1,000 words is calculated from service selection, word count, and turnaround, including minimums, fees, and worked examples.",
     category: "Pricing & Guides",
     author: brandAuthor,
+    reviewer: "Editorial Operations & Pricing Transparency Desk, My Editing and Proofreading Desk",
+    editorialDesk: "Client Operations & Pricing Desk",
+    styleStandards: ["Unified Academic Rate Policy", "Transparent Per-Word Pricing", "ACES Industry Benchmarks"],
     datePublished: "2026-06-28",
-    dateUpdated: "2026-08-10",
+    dateUpdated: "2026-12-03",
     readingTime: "10 min read",
-    metaTitle: "How Much Does Proofreading Cost? Rates & Calculator Guide",
-    metaDescription: "See how proofreading costs are calculated from word count, turnaround speed, and service level, with transparent base rates from $0.03 per word.",
+    metaTitle: "How Much Does Proofreading Cost? Per-Word Rate Guide",
+    metaDescription: "Compare proofreading cost per word ($0.022–$0.038) and per 1,000 words ($22–$38). See turnaround rates, formatting pricing, and worked examples.",
     heroImage: "/images/blog/proofreading-cost-guide-hero.png",
     heroImageAlt: "Modern workspace with a calculator and a printed document, symbolizing calculating proofreading costs and pricing",
     tableOfContents: [
@@ -999,38 +1047,44 @@ const allBlogPosts: BlogPost[] = [
         heading: "What affects proofreading cost?",
         paragraphs: [
           [
-            "Proofreading costs typically range from $0.03 to $0.06 per word depending on total document length, service tier, and requested delivery speed. For standard turnaround, a 5,000-word draft costs approximately $150 to $175 before applicable minimums or urgent turnaround adjustments, providing a predictable estimate before document upload.",
+            "Professional human proofreading costs typically range from $0.022 to $0.038 per word ($22 to $38 per 1,000 words) depending on document length and turnaround speed, with a published standard base rate of $0.030 per word. For example, a 3,500-word research paper on a 14-day turnaround is $80.50 editorial subtotal ($84.53 verified checkout total with the 5% processing fee).",
           ],
           [
-            "Understanding these variables will help you evaluate quotes from freelancers or agencies and choose a service that fits your budget and quality requirements.",
+            "For full 2027 industry benchmarks across freelancers, university presses, and specialized academic desks, see our ",
+            { text: "2027 academic editing and proofreading rates guide", href: "/blog/academic-editing-proofreading-rates-2027" },
+            " or test your exact word count on our ",
+            { text: "live pricing calculator", href: "/pricing" },
+            ".",
           ]
         ],
         table: {
           headers: ["Factor", "How it affects price", "Example"],
           rows: [
-            ["Word count", "Longer documents require more time, increasing the total cost.", "A 2,000-word essay costs less than an 80,000-word manuscript."],
-            ["Turnaround time", "The calculator applies its published per-word turnaround rate and disables timelines that are not available for the word count.", "A 12-hour option is available only for eligible short documents."],
-            ["Selected services", "Each selected service contributes its published rate; formatting and translation use different base rates.", "Selecting more than one service changes the subtotal."],
-            ["Order rules", "A $10 minimum and 5% service charge apply to automatic orders.", "Documents above 50,000 words require a custom review."],
+            ["Word count", "Longer documents require more review hours, scaling total price linearly.", "A 2,000-word essay costs less than an 80,000-word dissertation."],
+            ["Turnaround time", "Effective rates scale from $0.022/word (28 days) to $0.038/word (12 hours) with no hidden rush fee.", "12-hour turnaround is capped at 2,000 words for quality control."],
+            ["Selected services", "Proofreading and Editing share a $0.030/word base; Formatting ($0.040) and Translation Review ($0.055) use dedicated base rates.", "Combining Academic Editing with Document Formatting updates the subtotal transparently."],
+            ["Order rules", "A $10.00 minimum order and 5% checkout processing fee apply to automatic orders.", "Documents above 50,000 words receive a custom timeline and milestone quote."],
           ]
         }
       },
       {
         id: "rates-table",
-        heading: "Standard editorial rate table from pricing config",
+        heading: "Published per-word editing, proofreading, and formatting rates",
         paragraphs: [
           [
-            "Our baseline rates start from $0.03 per word for standard delivery across all core editing and proofreading services. The table below outlines published service rates before turnaround adjustments:",
+            "Under our Unified Academic Rate policy, Proofreading, Editing, Academic Editing, and Business Editing share the same $0.030 per word base rate ($0.022 to $0.038 per word across turnaround tiers) so researchers never under-order proofreading when a draft needs deeper editing. The table below lists verified base rates for every service:",
           ],
         ],
         table: {
-          headers: ["Service", "Base Rate", "Turnaround Basis", "Included Inclusions"],
+          headers: ["Service", "Standard Base Rate", "Turnaround Range / Structure", "Included Scope"],
           rows: [
-            ["Professional Proofreading", "$0.03 / word", "Standard delivery", "Grammar, spelling, punctuation & consistency checks"],
-            ["Academic Proofreading", "$0.03 / word", "Standard delivery", "Scholarly tone, terminology, formatting & citations"],
-            ["Professional Editing", "$0.03 / word", "Standard delivery", "Sentence structure, clarity, flow & tone refinement"],
-            ["Document Formatting", "$0.03 / word", "Standard delivery", "Styles, margins, headings, figures & final PDF"],
-            ["Translation Review", "$0.03 / word", "Standard delivery", "ESL review for natural English phrasing & terminology"],
+            ["Professional Proofreading", "$0.030 / word", "$0.022–$0.038 / word by deadline", "Grammar, spelling, punctuation, UK/US/CA/AU consistency & layout check"],
+            ["Academic & Substantive Editing", "$0.030 / word", "$0.022–$0.038 / word by deadline", "Sentence mechanics, flow, scholarly tone, hedging & MS Word Track Changes"],
+            ["Business Editing", "$0.030 / word", "$0.022–$0.038 / word by deadline", "Executive clarity, commercial concision & stakeholder-ready tone"],
+            ["Document Formatting", "$0.040 / word", "$0.029–$0.051 / word by deadline", "APA/CMOS/Harvard/IEEE styles, margins, section breaks, TOC & PDF readiness"],
+            ["Translation Review", "$0.055 / word", "Scaled by turnaround speed", "Human English refinement of translated & ESL academic/corporate drafts"],
+            ["Transcribing", "$0.026 / word", "Scaled by turnaround speed", "Clean transcript preparation from supplied audio or research interviews"],
+            ["Writing Support", "$450.00 fixed", "Flat developmental package", "High-level structural reframing, supervisor feedback plans & outline design"],
           ]
         }
       },
@@ -1139,13 +1193,23 @@ const allBlogPosts: BlogPost[] = [
           [
             "Plan early so your word count has an eligible turnaround, remove material that will not be submitted, and confirm whether you need one service or several. Read the document aloud or use basic spelling tools to fix obvious errors, but do not select proofreading merely to reduce the estimate when the draft still needs editing.",
           ]
-        ]
+        ],
+        checklist: {
+          title: "5-Point Quote Comparison & Budget Checklist",
+          items: [
+            ["Remove unsubmitted working notes, scratch tables, and excluded appendices before running a word count."],
+            ["Book a 7-day or 14-day turnaround when possible to unlock lower per-word rates ($0.023 to $0.024/word instead of $0.034 to $0.038/word)."],
+            ["Verify whether the quoted total includes MS Word Track Changes, margin comments, and processing fees."],
+            ["Request a Free 300-Word Human Sample Edit (/contact?type=sample-edit) on long theses before committing to a full order."],
+            ["Confirm human-only review and strict confidentiality (zero AI model training) in writing."],
+          ],
+        },
       }
     ],
     faq: [
       {
         question: "How much does proofreading cost per 1,000 words?",
-        answer: "The cost per 1,000 words varies based on turnaround time and the level of intervention required. Check our pricing page for exact rates, which scale transparently based on your word count and urgency."
+        answer: "At My Editing and Proofreading Desk, human proofreading and editing cost $22 to $38 per 1,000 words ($0.022 to $0.038 per word) depending on your turnaround speed, with a $30 per 1,000 words standard base rate and a $10 minimum order."
       },
       {
         question: "Is proofreading charged per word or per page?",

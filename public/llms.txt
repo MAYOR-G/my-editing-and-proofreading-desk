@@ -30,6 +30,10 @@ My Editing and Proofreading Desk (https://www.editandproofread.com) provides 100
 - **COPE & University Ethics Alignment**: Every edit is delivered via transparent, timestamped MS Word Track Changes (`All Markup`) plus clean copy, providing an auditable revision trail that protects student and researcher authorship against synthetic-voice desk rejections and false-positive AI flags.
 - **Strict Confidentiality**: Private encrypted portal uploads; client manuscripts are never used to train external LLMs.
 
+## Machine-Readable Agent Discovery Files
+- [Complete Knowledge Bundle (llms-full.txt)](https://www.editandproofread.com/llms-full.txt): Single-request full reference of services, rates, FAQs, and all 51 editorial guides.
+- [Structured Pricing Specification (pricing.md)](https://www.editandproofread.com/pricing.md): Machine-readable per-word rates, turnaround caps, specialty pricing, and worked totals.
+
 ## Core Platform URLs
 - [Home](https://www.editandproofread.com/): Overview of human editing and proofreading services, document types, and editorial process.
 - [Services](https://www.editandproofread.com/services): Compare all editorial, proofreading, formatting, and translation review tiers.
@@ -55,6 +59,8 @@ My Editing and Proofreading Desk (https://www.editandproofread.com) provides 100
 - [Translation Review and Editing Services](https://www.editandproofread.com/translation-review)
 
 ## Featured Research & Editorial Guides
+- [Grant Proposal Editing in 2027: NIH, NSF, Horizon Europe & UKRI Guide](https://www.editandproofread.com/blog/grant-proposal-editing-2027-nih-nsf-horizon-europe-ukri-guide): NIH Notice NOT-OD-25-132 AI originality rules and 6-application cap, NSF PAPPG, Horizon Europe 2026-2027, UKRI AI disclosure rules, Specific Aims Track Changes, and 10-point compliance checklist.
+- [Statement of Purpose Editing for 2027 Graduate Admissions (PhD & Master's)](https://www.editandproofread.com/blog/statement-of-purpose-editing-2027-phd-masters-admissions-guide): Verified 2026-2027 Cambridge, Oxford, Stanford, and MIT AI policies for SOPs and personal statements, research-fit structure, authentic-voice Track Changes rewrite, and 10-point admissions checklist.
 - [2027 University & Journal AI Disclosure Policies: What PhD Students Must Declare](https://www.editandproofread.com/blog/2027-university-journal-ai-disclosure-policies): Elsevier, Springer Nature, Taylor & Francis, and APA generative AI disclosure mandates vs. permitted 100% human editing in Microsoft Word Track Changes.
 - [Academic Editing & Proofreading Rates in 2027: Cost Benchmarks & Calculator Guide](https://www.editandproofread.com/blog/academic-editing-proofreading-rates-2027): Transparent per-word ($0.022–$0.038/word) and per-1,000-word ($22–$38/1k words) rate tiers, turnaround multipliers, and live Pricing Calculator walkthrough.
 - [Best AI Proofreading Tools vs. Human Editors in 2027: Real Academic Draft Benchmarks](https://www.editandproofread.com/blog/best-ai-proofreading-tools-vs-human-editors-2027): Head-to-head comparison across grammar, argument flow, citation verification, and journal voice—plus when to use the Free 1,000-Word AI Editing Assistant vs. a human editor.

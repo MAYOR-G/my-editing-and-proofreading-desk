@@ -746,9 +746,9 @@ export const seoServicePages: SeoServicePage[] = [
     eyebrow: "Submission-ready files",
     metaTitle: "Document Formatting Services for Theses and Reports",
     metaDescription: "Submission-ready formatting for theses, dissertations, reports and manuscripts: styles, headings, tables, figures, references and final PDF.",
-    dateUpdated: "2026-08-10",
+    dateUpdated: "2026-12-03",
     h1: "Document Formatting Services for Academic, Business, and Manuscript Files",
-    intro: "Document formatting aligns margins, typography, headings, tables, figures, citations, and pagination to institutional or publisher guidelines. Suitable for researchers, students, and professionals preparing final Word or PDF submissions, this service ensures visual consistency without altering written arguments. Base formatting rates begin from " + BASE_RATE_DISPLAY + " per word, calculated from document word count and turnaround urgency.",
+    intro: "Document formatting aligns margins, typography, headings, tables, figures, citations, and pagination to institutional or publisher guidelines. Suitable for researchers, students, and professionals preparing final Word or PDF submissions, this service ensures visual consistency without altering written arguments. Formatting base rates start at $0.040 per word ($0.029 to $0.051 per word across turnaround tiers), calculated from document word count and turnaround urgency.",
     sectionHeadings: {
       startHere: "Upload your submission file securely or check formatting rates",
       whoIsFor: "Who our document formatting service assists",
@@ -828,9 +828,9 @@ export const seoServicePages: SeoServicePage[] = [
     eyebrow: "Natural English review",
     metaTitle: "Translation Review and Editing for Natural English",
     metaDescription: "Human review of translated documents and ESL manuscripts so the English reads naturally, with terminology and tone checked by editors.",
-    dateUpdated: "2026-08-04",
+    dateUpdated: "2026-12-03",
     h1: "Translation Review and English Editing for Global Authors & Scholars",
-    intro: "Translation review refines translated English documents and non-native drafts for natural expression, technical precision, and grammatical accuracy. Designed for international academics, authors, and global enterprises submitting manuscripts in English, editors polish awkward phrasing while preserving intended meaning. Service pricing begins at " + BASE_RATE_DISPLAY + " per word, calculated from document length and requested review turnaround.",
+    intro: "Translation review refines translated English documents and non-native drafts for natural expression, technical precision, and grammatical accuracy. Designed for international academics, authors, and global enterprises submitting manuscripts in English, editors polish awkward phrasing while preserving intended meaning. Translation review base rates start at $0.055 per word, scaled by document word count and requested review turnaround.",
     sectionHeadings: {
       startHere: "Upload your translated draft securely or check review rates",
       whoIsFor: "Who our translation review service supports",

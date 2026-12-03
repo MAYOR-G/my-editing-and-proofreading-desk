@@ -6,7 +6,7 @@ import { SampleEditCta } from "@/components/SampleEditCta";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BASE_RATE_DISPLAY, CUSTOM_REVIEW_WORD_COUNT, MINIMUM_ORDER, SERVICE_CHARGE_PERCENTAGE, TURNAROUND_OPTIONS } from "@/lib/pricing";
-import { breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/site";
+import { breadcrumbJsonLd, buildPageMetadata, faqPageJsonLd, professionalServiceJsonLd, webPageJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Editing and Proofreading Rates and Price Calculator",
@@ -107,12 +107,14 @@ export default function PricingPage() {
             { name: "Home", path: "/" },
             { name: "Pricing", path: "/pricing" },
           ]),
+          professionalServiceJsonLd(),
           webPageJsonLd({
             path: "/pricing",
             name: "Editing and Proofreading Pricing",
             description: "Pricing calculator for human editing, proofreading, formatting, translation review, and writing support projects.",
-            dateModified: "2026-11-04",
+            dateModified: "2026-12-03",
           }),
+          faqPageJsonLd(pricingFaqs),
         ]}
       />
       <SiteHeader />
@@ -208,6 +210,9 @@ export default function PricingPage() {
                 </Link>
                 <Link href="/blog/ai-vs-human-editing-3500-word-experiment" className="text-primary underline decoration-primary/25 underline-offset-4 transition hover:decoration-primary">
                   AI vs. Human 3,500-word ($80.50) test
+                </Link>
+                <Link href="/blog/academic-editing-proofreading-rates-2027" className="text-primary underline decoration-primary/25 underline-offset-4 transition hover:decoration-primary">
+                  2027 academic editing rate benchmarks
                 </Link>
               </div>
             </aside>

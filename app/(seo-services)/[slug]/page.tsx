@@ -6,7 +6,7 @@ import { PublicPageShell } from "@/components/PublicPageShell";
 import { SampleEditCta } from "@/components/SampleEditCta";
 import { getSeoServicePage, seoServicePages } from "@/lib/seo-service-pages";
 import { STANDARD_EDITORIAL_RATE } from "@/lib/pricing";
-import { buildPageMetadata, serviceJsonLd, webPageJsonLd } from "@/lib/site";
+import { buildPageMetadata, faqPageJsonLd, serviceJsonLd, webPageJsonLd } from "@/lib/site";
 
 type SeoServiceRouteProps = {
   params: {
@@ -41,6 +41,7 @@ const serviceEnhancements: Record<string, ServiceEnhancement> = {
     guides: [
       { href: "/blog/editing-vs-proofreading", label: "Compare editing and proofreading stages" },
       { href: "/blog/edit-my-paper-online-guide", label: "Guide to editing research papers online" },
+      { href: "/blog/grant-proposal-editing-2027-nih-nsf-horizon-europe-ukri-guide", label: "2027 grant proposal editing guide" },
       { href: "/blog/prepare-document-for-proofreading", label: "How to prepare a document for editing" },
       { href: "/pricing", label: "Check editorial rates and calculator" },
     ],
@@ -111,6 +112,8 @@ const serviceEnhancements: Record<string, ServiceEnhancement> = {
     guides: [
       { href: "/blog/canadian-academic-proofreading-and-thesis-guide", label: "Academic proofreading and thesis guidelines" },
       { href: "/blog/research-paper-editing-checklist-before-submission", label: "Research paper submission checklist" },
+      { href: "/blog/grant-proposal-editing-2027-nih-nsf-horizon-europe-ukri-guide", label: "NIH, NSF & UKRI grant proposal editing" },
+      { href: "/blog/statement-of-purpose-editing-2027-phd-masters-admissions-guide", label: "2027 statement of purpose editing guide" },
       { href: "/blog/how-to-respond-to-peer-reviewers-rebuttal-letter-guide", label: "Responding to peer-review language critiques" },
       { href: "/blog/apa-7-reference-list-mistakes", label: "Common APA 7 referencing errors" },
       { href: "/blog/how-to-choose-research-philosophy-for-thesis", label: "Choosing research philosophy for thesis" },
@@ -219,6 +222,7 @@ const serviceEnhancements: Record<string, ServiceEnhancement> = {
     ],
     guides: [
       { href: "/blog/sci-journal-manuscript-editing-guide-esl-researchers", label: "SCI journal editing for ESL researchers" },
+      { href: "/blog/grant-proposal-editing-2027-nih-nsf-horizon-europe-ukri-guide", label: "2027 research grant proposal editing" },
       { href: "/blog/how-to-respond-to-peer-reviewers-rebuttal-letter-guide", label: "How to respond to peer reviewers (R&R guide)" },
       { href: "/blog/editing-and-proofreading-before-manuscript-submission", label: "Manuscript submission preparation guide" },
       { href: "/blog/manuscript-editing-vs-copyediting", label: "Manuscript editing vs copyediting differences" },
@@ -290,6 +294,7 @@ const serviceEnhancements: Record<string, ServiceEnhancement> = {
     guides: [
       { href: "/blog/cv-proofreading-checklist", label: "Essential CV proofreading checklist" },
       { href: "/blog/academic-cv-vs-industry-resume-phd-masters-guide", label: "Academic CV vs. industry resume for PhDs & Master's" },
+      { href: "/blog/statement-of-purpose-editing-2027-phd-masters-admissions-guide", label: "2027 statement of purpose editing guide" },
       { href: "/blog/editing-vs-proofreading", label: "Choose editing or proofreading for CVs" },
       { href: "/pricing", label: "Estimate CV editing pricing" },
     ],
@@ -441,6 +446,12 @@ export default function SeoServicePage({ params }: SeoServiceRouteProps) {
             slug: page.slug,
             path: `/${page.slug}`,
             serviceType: page.name,
+            rate:
+              page.slug === "document-formatting"
+                ? 0.04
+                : page.slug === "translation-review"
+                  ? 0.055
+                  : STANDARD_EDITORIAL_RATE,
           }),
           webPageJsonLd({
             path: `/${page.slug}`,
@@ -448,6 +459,7 @@ export default function SeoServicePage({ params }: SeoServiceRouteProps) {
             description: page.metaDescription,
             dateModified: page.dateUpdated,
           }),
+          ...(page.faq.length > 0 ? [faqPageJsonLd(page.faq)] : []),
         ]}
       />
 

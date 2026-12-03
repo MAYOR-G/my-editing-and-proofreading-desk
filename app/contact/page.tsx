@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactVisual } from "@/components/EditorialVisuals";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { ContactForm } from "@/components/ContactForm";
 import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
@@ -13,7 +14,7 @@ import {
   INSTAGRAM_URL,
   SUPPORT_EMAIL,
 } from "@/lib/contact-info";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, webPageJsonLd } from "@/lib/site";
 import { Building2, Globe2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -31,6 +32,13 @@ export default function ContactPage() {
       visual={<ContactVisual />}
       seoPath="/contact"
     >
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/contact",
+          name: "Contact My Editing and Proofreading Desk",
+          description: "Ask for a custom quote or send a question about thesis editing, proofreading, formatting or business documents. Uploads are open 24/7.",
+        })}
+      />
       <section className="bg-canvas px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           {/* ─── Contact Info & Form Grid ─── */}

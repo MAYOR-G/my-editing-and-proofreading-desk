@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { SampleEditCta } from "@/components/SampleEditCta";
 import { blogPosts, type BlogRichText, getBlogPost } from "@/lib/blog";
-import { blogPostingJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/site";
+import { blogPostingJsonLd, buildPageMetadata, faqPageJsonLd, webPageJsonLd } from "@/lib/site";
 
 type BlogPostPageProps = {
   params: {
@@ -101,6 +101,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             description: post.excerpt,
             dateModified: post.dateUpdated,
           }),
+          ...(post.faq.length > 0 ? [faqPageJsonLd(post.faq)] : []),
         ]}
       />
       <article className="px-5 py-16 sm:px-8 lg:py-24">

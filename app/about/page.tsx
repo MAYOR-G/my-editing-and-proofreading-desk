@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FileCheck2, LockKeyhole, MessageSquareText, PenLine } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { AcademicResults } from "@/components/home/AcademicResults";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, webPageJsonLd } from "@/lib/site";
 
 const values = [
   {
@@ -42,6 +43,13 @@ export default function AboutPage() {
       description="We help students, researchers, professionals, and businesses turn important documents into clear, polished writing while preserving the writer's voice."
       seoPath="/about"
     >
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/about",
+          name: "About My Editing and Proofreading Desk",
+          description: "Meet the human editors behind My Editing and Proofreading Desk and how we handle academic, business and professional documents confidentially.",
+        })}
+      />
       <section className="relative overflow-hidden bg-canvas px-5 py-16 sm:px-8 lg:py-24">
         <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(23,74,124,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(23,74,124,0.12)_1px,transparent_1px)] [background-size:38px_38px]" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl">

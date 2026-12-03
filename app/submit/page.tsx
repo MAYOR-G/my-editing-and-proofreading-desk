@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SignupPanel } from "@/components/SignupPanel";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/site";
+import { breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/site";
 import { BASE_RATE_DISPLAY } from "@/lib/pricing";
 
 const quickPromises = [
@@ -36,10 +36,17 @@ export default function SubmitPage() {
   return (
     <main className="min-h-screen bg-ivory text-ink">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Submit", path: "/submit" },
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Submit", path: "/submit" },
+          ]),
+          webPageJsonLd({
+            path: "/submit",
+            name: "Submit a Document for Editing or Proofreading",
+            description: "Upload your document securely for human editing, proofreading, formatting, or translation review. Check pricing and turnaround before payment.",
+          }),
+        ]}
       />
       <SiteHeader />
 
@@ -54,25 +61,7 @@ export default function SubmitPage() {
         />
 
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
-          {/* Left Column: Direct Sign-Up & Upload Panel (Immediate Action) */}
-          <div className="order-1 mx-auto w-full max-w-lg lg:order-2 lg:mx-0 lg:justify-self-start">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Step 1 of 2 · Open Your Upload Desk
-            </div>
-            <SignupPanel />
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-surface-soft px-4 py-3 text-xs text-charcoal/70">
-              <span>Already have an editorial account?</span>
-              <Link
-                href="/login"
-                className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition hover:text-primary-active"
-              >
-                Log in to upload directly →
-              </Link>
-            </div>
-          </div>
-
-          {/* Right/Left Column: Concise Editorial Value & Trust */}
+          {/* Editorial Value & Trust Column (First in DOM for h1 -> h2 hierarchy; visual order preserved via CSS order) */}
           <div className="order-2 mx-auto w-full max-w-xl lg:order-1 lg:mx-0 lg:justify-self-end">
             <p className="inline-flex items-center gap-3 border-y border-primary/18 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-primary">
               <span className="h-px w-8 bg-primary/45" aria-hidden="true" />
@@ -82,7 +71,7 @@ export default function SubmitPage() {
               Create your desk to submit your document.
             </h1>
             <p className="mt-6 text-base leading-8 text-charcoal/75 sm:text-lg">
-              Continue with Google in one click—or create an account with your email—to enter your private upload workspace, confirm your detected word count and turnaround, and track your human editor&apos;s progress.
+              Continue with Google in one click, or create an account with your email, to enter your private upload workspace, confirm your detected word count and turnaround, and track your human editor&apos;s progress.
             </p>
 
             <div className="mt-8 grid gap-4">
@@ -114,6 +103,24 @@ export default function SubmitPage() {
               <span className="text-charcoal/30">•</span>
               <Link href="/contact?type=sample-edit" className="font-semibold text-primary hover:underline">
                 Request Free 300-Word Sample
+              </Link>
+            </div>
+          </div>
+
+          {/* Direct Sign-Up & Upload Panel (Immediate Action on Mobile via order-1, Right Column on Desktop via lg:order-2) */}
+          <div className="order-1 mx-auto w-full max-w-lg lg:order-2 lg:mx-0 lg:justify-self-start">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Step 1 of 2 · Open Your Upload Desk
+            </div>
+            <SignupPanel />
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-surface-soft px-4 py-3 text-xs text-charcoal/70">
+              <span>Already have an editorial account?</span>
+              <Link
+                href="/login"
+                className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition hover:text-primary-active"
+              >
+                Log in to upload directly →
               </Link>
             </div>
           </div>

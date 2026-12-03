@@ -16,6 +16,8 @@ const publicAllowedPaths = [
   "/faq",
   "/contact",
   "/llms.txt",
+  "/llms-full.txt",
+  "/pricing.md",
   ...seoServicePages.map((service) => `/${service.slug}`),
 ];
 
@@ -35,6 +37,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: [
           "Googlebot",
           "Google-Extended",
+          "Bingbot",
           "OAI-SearchBot",
           "GPTBot",
           "ChatGPT-User",
@@ -43,7 +46,10 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "Claude-SearchBot",
           "Claude-User",
+          "anthropic-ai",
           "Applebot-Extended",
+          "Amazonbot",
+          "Meta-ExternalAgent",
         ],
         allow: publicAllowedPaths,
         disallow: privateDisallowedPaths,
