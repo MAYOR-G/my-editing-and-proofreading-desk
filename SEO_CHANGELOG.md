@@ -1,5 +1,43 @@
 # SEO, Content, and Security Changelog
 
+## 16 November 2026 — Comprehensive SEO Audit, Thin-Content Blog Expansion & Reddit/GSC Trending Guides
+
+- Conducted a full technical, metadata, E-E-A-T, GSC, and Reddit/web demand SEO audit without modifying visual UI, Tailwind layouts, or design components; documented full findings in `SEO_AUDIT_NOVEMBER_2026.md`.
+- **Metadata & Schema Fixes (Zero Layout Changes):**
+  - Shortened `app/page.tsx` meta description from 177 to 148 characters for full SERP visibility.
+  - Shortened `metaDescription` (`<= 155` chars) and refreshed `dateUpdated` (`2026-11-16`) on `/academic-proofreading`, `/dissertation-proofreading`, and `/thesis-editing` in `lib/seo-service-pages.ts`.
+  - Added `editorialTeamJsonLd()` and `webPageJsonLd()` to `app/editors/page.tsx` and updated `SITE_LAST_MODIFIED` in `lib/site.ts`.
+  - Tightened all blog `metaTitle` (`30–60` chars) and `metaDescription` (`70–155` chars) values across `lib/eeat-audit-blog-posts.ts`, `lib/blog-ai-vs-human-graduate-research.ts`, `lib/blog-formatting-challenges-phd.ts`, `lib/blog-can-ai-edit-research-paper.ts`, `lib/strategic-seo-blog-posts.ts`, and `lib/requested-blog-posts.ts`.
+  - Removed banned crawler strings (`"Edit and Proofread"` in the `how-to-edit-literature-review` title and `"Flawless"` in `lib/blog-can-ai-edit-research-paper.ts`).
+- **E-E-A-T & Thin-Content Remediation:**
+  - Expanded all 10 guides in `lib/requested-blog-posts.ts` (raising thin 144–374 prose-word posts to 874–1,236 total rendered words) with `reviewer`, `editorialDesk`, `styleStandards`, MS Word `trackedChanges` examples, verification `checklist` boxes, comparison `table` blocks, and updated `cv-proofreading-checklist` to a WebP blog hero image.
+  - Added institutional `reviewer`, `editorialDesk`, `styleStandards`, `trackedChanges`, and `checklist` blocks across `lib/blog-ai-vs-human-graduate-research.ts`, `lib/blog-formatting-challenges-phd.ts`, `lib/blog-can-ai-edit-research-paper.ts`, `lib/strategic-seo-blog-posts.ts`, and `ai-vs-human-editing-3500-word-experiment`.
+- **Three New Trending Guides (`lib/trending-reddit-seo-blog-posts.ts`):**
+  - `/blog/how-to-respond-to-peer-reviewers-rebuttal-letter-guide` (Revise & Resubmit package, Reviewer 2 pushback templates, point-by-point matrix, language critiques).
+  - `/blog/academic-cv-vs-industry-resume-phd-masters-guide` (PhD/Master's Academic CV vs. ATS-safe Industry Resume conversion, publication formatting, cover letters).
+  - `/blog/is-it-ethical-to-hire-a-thesis-editor-university-rules` (US/UK/Canada/Australia university third-party proofreading policies, copyediting vs. ghostwriting boundaries, Track Changes provenance).
+- Wired contextual internal links from `/academic-proofreading`, `/thesis-editing`, `/dissertation-proofreading`, `/manuscript-editing`, and `/cv-resume-editing` in `app/(seo-services)/[slug]/page.tsx`, added all 3 new guides to `lib/blog.ts` and `public/llms.txt`.
+- Verified `npx tsc --noEmit` (0 errors), `npm run build` (117 static pages), `scripts/seo-verify/crawler-verify.mjs` (71/71 sitemap URLs passed with 0 errors, Home Page Guard passed), and `claude-seo` `metadata_template.py` (0 templated pages across 71 URLs) and `content_quality.py` (scores 97, 99, and 90 on the 3 new guides).
+
+## 20 October 2026 — Claude SEO Alignment & Strategic Content Expansion
+
+- Implemented Claude SEO framework standards across content quality, semantic clustering, AI search (GEO), and technical access policy.
+- Added five authoritative, long-form editorial guides targeting high-intent commercial gaps in referencing, academic chapters, ESL publishing, and book manuscripts:
+  - `/blog/chicago-vs-mla-vs-apa-citation-guide`: Comparative analysis of Chicago (CMOS 17), MLA 9, and APA 7 citation styles, in-text rules, block quote thresholds, and bibliography structures.
+  - `/blog/harvard-referencing-guide-common-errors`: Deep guide on Harvard author-date referencing, institutional variants (Cite Them Right), multi-author attributions, and fixes for 7 common formatting pitfalls.
+  - `/blog/how-to-edit-literature-review`: 3-pass academic framework for transforming descriptive summaries into synthesized thematic arguments before thesis submission.
+  - `/blog/esl-academic-proofreading-guide`: Language mechanics guide for multilingual scholars targeting international peer-reviewed journals (article usage, subject-verb agreement, collocations, false friends).
+  - `/blog/book-manuscript-proofreading-guide`: Comprehensive author guide covering the 4 editorial stages, author style sheets, galley proofing, widows/orphans, and publication readiness.
+- Generated and optimized 5 dedicated 16:9 WebP hero images in `/public/images/blog/` with descriptive alt text and zero layout shift.
+- Verified content quality through Claude SEO tooling:
+  - `content_humanize.py`: 0 invisible Unicode watermarks, 0 AI-cliché phrases.
+  - `content_quality.py`: 0 filler score, 0 AI pattern hits, 0.52 information density, 86 composite quality score.
+  - `metadata_template.py`: 0 templated titles or boilerplate descriptions, site risk verified low.
+- Updated `app/sitemap.ts` to dynamically calculate and include paginated blog archive routes (`/blog/page/2`, `/blog/page/3`, etc.) with accurate `lastModified` timestamps.
+- Enhanced `app/robots.ts` with comprehensive modern AI search engine user agents (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `Applebot-Extended`, `Google-Extended`) while preserving private path exclusions.
+- Updated `public/llms.txt` with direct citation links and summaries for all 5 new authoritative guides.
+- Verified Next.js production build: 105 static pages generated successfully with zero errors.
+
 ## 3 October 2026 — Homepage cleanup, mobile fixes, and large attachments
 
 - Removed the homepage's Submit Your Paper and Clear Pricing promotional sections while preserving the `/submit` and `/pricing` routes used elsewhere in customer journeys.

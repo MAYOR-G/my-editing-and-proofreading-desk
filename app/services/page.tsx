@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { ServiceSystemVisual } from "@/components/EditorialVisuals";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { DocumentTypeServices } from "@/components/home/DocumentTypeServices";
 import { seoServicePages } from "@/lib/seo-service-pages";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, professionalServiceJsonLd, webPageJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Editing & Proofreading Service Options | Compare Services",
@@ -20,6 +21,16 @@ export default function ServicesPage() {
       description="Each service is designed around the document, the reader, and the level of review needed before submission."
       seoPath="/services"
     >
+      <JsonLd
+        data={[
+          professionalServiceJsonLd(),
+          webPageJsonLd({
+            path: "/services",
+            name: "Editing & Proofreading Service Options | Compare Services",
+            description: "Compare human editing, proofreading, formatting, academic, manuscript, business, CV, and translation-review options to choose the right document service.",
+          }),
+        ]}
+      />
       <section className="bg-canvas px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.5fr_1.5fr] lg:items-start">
           <ServiceSystemVisual />

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
@@ -7,6 +8,7 @@ import { makeThreadKey, sanitizePlainText } from "@/lib/message-threading";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 function cleanText(value: unknown, maxLength: number) {
   return sanitizePlainText(value, maxLength);
@@ -18,7 +20,7 @@ function makeSubject(subject: string, service?: string) {
   return "Website inquiry";
 }
 
-const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
+const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
 const ALLOWED_ATTACHMENT_EXTENSIONS = new Set([
   ".doc",
   ".docx",
@@ -211,7 +213,7 @@ export async function POST(request: Request) {
     if (attachment instanceof File && attachment.size > 0) {
       if (attachment.size > MAX_ATTACHMENT_BYTES) {
         return NextResponse.json(
-          { error: "Attached file is too large. Please keep support attachments under 25MB." },
+          { error: "Attached file is too large. Please keep support attachments under 50MB." },
           { status: 413 }
         );
       }
@@ -261,30 +263,35 @@ export async function POST(request: Request) {
 
     const threadKey = makeThreadKey(email);
     const now = new Date().toISOString();
-    const { data: existingThread } = await supabaseAdmin
-      .from("contact_messages")
-      .select("id, unread_count")
-      .eq("thread_key", threadKey)
-      .order("latest_message_at", { ascending: false, nullsFirst: false })
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
 
-    const { error } = existingThread?.id
-      ? await supabaseAdmin.from("contact_message_replies").insert({
-          message_id: existingThread.id,
-          reply: content,
-          sent_to: SUPPORT_EMAIL,
-          sender_type: "user",
-          sender_name: name,
-          sender_email: email,
-          attachment_file_path: attachmentMeta?.attachment_file_path || null,
-          attachment_file_name: attachmentMeta?.attachment_file_name || null,
-          attachment_content_type: attachmentMeta?.attachment_content_type || null,
-          attachment_file_size: attachmentMeta?.attachment_file_size || null,
-        })
-      : await supabaseAdmin.from("contact_messages").insert({
-          thread_key: threadKey,
+    let { data: insertedMessage, error } = await supabaseAdmin
+      .from("contact_messages")
+      .insert({
+        thread_key: threadKey,
+        name,
+        email,
+        subject,
+        message: content,
+        source,
+        status: "New",
+        user_id: user?.id || null,
+        project_id: projectId,
+        latest_message: content,
+        latest_message_at: now,
+        last_sender: "user",
+        unread_count: 1,
+        created_at: now,
+        updated_at: now,
+        ...(attachmentMeta || {}),
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      // Fallback insert if optional threading/attachment columns are not yet migrated
+      const fallbackInsert = await supabaseAdmin
+        .from("contact_messages")
+        .insert({
           name,
           email,
           subject,
@@ -293,12 +300,14 @@ export async function POST(request: Request) {
           status: "New",
           user_id: user?.id || null,
           project_id: projectId,
-          latest_message: content,
-          latest_message_at: now,
-          last_sender: "user",
-          unread_count: 1,
-          ...(attachmentMeta || {}),
-        });
+          created_at: now,
+          updated_at: now,
+        })
+        .select("id")
+        .single();
+      insertedMessage = fallbackInsert.data;
+      error = fallbackInsert.error;
+    }
 
     if (error) {
       console.error("Contact message save failed:", error);
@@ -308,52 +317,51 @@ export async function POST(request: Request) {
       );
     }
 
-    if (existingThread?.id) {
-      const { error: updateError } = await supabaseAdmin
-        .from("contact_messages")
-        .update({
-          name,
-          email,
-          subject,
-          source,
-          status: "New",
-          user_id: user?.id || null,
-          project_id: projectId,
-          latest_message: content,
-          latest_message_at: now,
-          last_sender: "user",
-          unread_count: Number(existingThread.unread_count || 0) + 1,
-          updated_at: now,
-        })
-        .eq("id", existingThread.id);
+    revalidatePath("/admin/requests");
+    revalidatePath("/admin");
 
-      if (updateError) {
-        console.error("Contact thread update failed:", updateError);
-      }
+    const appBaseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://business.editandproofread.com").replace(/\/$/, "");
+    const threadUrl = insertedMessage?.id ? `${appBaseUrl}/admin/requests?message=${insertedMessage.id}` : null;
+
+    const [notificationResult, confirmationResult] = await Promise.allSettled([
+      sendContactNotificationEmail({
+        name,
+        email,
+        subject,
+        content,
+        source,
+        userId: user?.id || null,
+        projectId,
+        threadUrl,
+        sentAt: now,
+      }),
+      sendContactConfirmationEmail({
+        name,
+        email,
+        subject,
+        source,
+        sentAt: now,
+      }),
+    ]);
+
+    if (notificationResult.status === "rejected") {
+      console.warn("Contact notification email caught error:", notificationResult.reason);
+    } else if (!notificationResult.value.success) {
+      console.warn("Contact notification email could not be delivered:", notificationResult.value.error);
     }
 
-    const notification = await sendContactNotificationEmail({
-      name,
-      email,
-      subject,
-      content,
-      source,
-      userId: user?.id || null,
-      projectId,
-    });
-
-    if (!notification.success) {
-      return NextResponse.json(
-        { error: `We couldn't send your message right now. Please try again or email ${SUPPORT_EMAIL}.` },
-        { status: 502 }
-      );
+    if (confirmationResult.status === "rejected") {
+      console.warn("Contact confirmation email failed:", confirmationResult.reason);
+    } else if (!confirmationResult.value.success) {
+      console.warn("Contact confirmation email could not be delivered:", confirmationResult.value.error);
     }
 
-    sendContactConfirmationEmail({ name, email, subject, source }).catch((error) => {
-      console.warn("Contact confirmation email failed:", error);
+    return NextResponse.json({
+      success: true,
+      message: "Message sent successfully. Our team will get back to you soon.",
+      messageId: insertedMessage?.id,
+      sentAt: now,
     });
-
-    return NextResponse.json({ success: true, message: "Message sent successfully. Our team will get back to you soon." });
   } catch (error) {
     console.error("Contact route failed:", error);
     return NextResponse.json(

@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { JsonLd } from "@/components/JsonLd";
 import { faqs } from "@/lib/content";
 import { SUPPORT_EMAIL } from "@/lib/contact-info";
-import { buildPageMetadata, jsonLdScript, webPageJsonLd } from "@/lib/site";
+import { buildPageMetadata, faqPageJsonLd, professionalServiceJsonLd, webPageJsonLd } from "@/lib/site";
 
 import { HeroSplit } from "@/components/home/HeroSplit";
-import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { ProcessFlow } from "@/components/home/ProcessFlow";
 import { FieldsCovered } from "@/components/home/FieldsCovered";
@@ -17,28 +17,29 @@ import { FlippingReviews } from "@/components/home/FlippingReviews";
 import { TrustedMarquee } from "@/components/home/TrustedMarquee";
 import { ReadyToBeginCTA } from "@/components/home/ReadyToBeginCTA";
 import { TrustedMapStats } from "@/components/home/TrustedMapStats";
-import { BlogResourcePreview } from "@/components/home/BlogResourcePreview";
+import { BASE_RATE_DISPLAY } from "@/lib/pricing";
 
 const AnimatedAccordion = dynamic(() => import("@/components/AnimatedAccordion").then(m => ({ default: m.AnimatedAccordion })));
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Thesis, Dissertation & Document Editing | Human Editors",
-  description: "Human editing and proofreading for theses, dissertations, research papers, manuscripts, and business documents. Clear service scope, careful review, and secure file handling.",
+  title: "Thesis & Document Editing | My Editing and Proofreading Desk",
+  description: `Human editors for Academic & Graduate Research, theses, dissertations, and papers. Tracked changes, secure upload, and rates from ${BASE_RATE_DISPLAY}/word.`,
   path: "/",
 });
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-ivory text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript([
+      <JsonLd
+        data={[
+          professionalServiceJsonLd(),
           webPageJsonLd({
             path: "/",
             name: "Professional Editing and Proofreading Services",
-            description: "Human editing, proofreading, formatting, and document review for academic, business, author, and professional writing.",
+            description: "Human editing, proofreading, formatting, and document review for Academic & Graduate Research, business, author, and professional writing.",
           }),
-        ])}
+          faqPageJsonLd(faqs.slice(0, 4)),
+        ]}
       />
       {/* 
         Note: SiteHeader/SiteFooter are handled in their own components.
@@ -47,9 +48,6 @@ export default function Home() {
 
       {/* A. Premium Split Hero */}
       <HeroSplit />
-
-      {/* B. Services Grid */}
-      <ServicesGrid />
 
       {/* C. Why Choose Us (Horizontal Scroll) */}
       <WhyChooseUs />
@@ -104,8 +102,6 @@ export default function Home() {
 
       {/* G. Trusted By Infinite Marquee */}
       <TrustedMarquee />
-
-      <BlogResourcePreview />
 
       {/* H. FAQ Section */}
       <section className="bg-[#f8f9fa] py-24 sm:py-32 px-5 sm:px-10 border-t border-b border-ink/5">

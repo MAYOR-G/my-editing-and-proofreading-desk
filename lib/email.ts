@@ -187,7 +187,16 @@ export async function sendContactNotificationEmail(message: {
   userId?: string | null;
   projectId?: string | null;
   threadUrl?: string | null;
+  sentAt?: string | null;
 }) {
+  const formattedSentAt = message.sentAt
+    ? new Date(message.sentAt).toLocaleString("en-US", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }) + " UTC"
+    : new Date().toISOString();
+
   return sendEmail({
     from: `${BRAND_NAME} <${SUPPORT_EMAIL}>`,
     replyTo: message.email,
@@ -202,6 +211,7 @@ export async function sendContactNotificationEmail(message: {
           ["Name", message.name],
           ["Email", message.email],
           ["Subject", message.subject],
+          ["Received (UTC)", formattedSentAt],
           ...(message.projectId ? [["Related project", message.projectId] as [string, unknown]] : []),
         ])}
         ${messageCard(message.content)}
@@ -217,7 +227,16 @@ export async function sendContactConfirmationEmail(message: {
   email: string;
   subject: string;
   source: string;
+  sentAt?: string | null;
 }) {
+  const formattedSentAt = message.sentAt
+    ? new Date(message.sentAt).toLocaleString("en-US", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }) + " UTC"
+    : new Date().toISOString();
+
   return sendEmail({
     from: `${BRAND_NAME} <${SUPPORT_EMAIL}>`,
     replyTo: SUPPORT_EMAIL,
@@ -232,6 +251,7 @@ export async function sendContactConfirmationEmail(message: {
         ${detailList([
           ["Subject", message.subject],
           ["Source", message.source],
+          ["Submitted (UTC)", formattedSentAt],
           ["Response window", "Within one business day"],
         ])}
         <p>You can reply directly to this email if you need to add anything before we respond.</p>
@@ -280,10 +300,14 @@ export async function sendMessageReplyEmail(to: string, recipientName: string | 
   inReplyTo?: string | null;
   references?: string | null;
   attachment?: EmailAttachment | null;
+  attachmentDownloadUrl?: string | null;
+  attachmentFilename?: string | null;
 }) {
   const threadReplyTo = options?.threadId
     ? `support+thread-${options.threadId}@business.editandproofread.com`
     : SUPPORT_EMAIL;
+
+  const displayAttachmentName = options?.attachmentFilename || options?.attachment?.filename || null;
 
   return sendEmail({
     from: `${BRAND_NAME} <${SUPPORT_EMAIL}>`,
@@ -303,7 +327,13 @@ export async function sendMessageReplyEmail(to: string, recipientName: string | 
         <p>Hello ${escapeHtml(recipientName || "there")},</p>
         <p>Our support team has replied to your message.</p>
         ${messageCard(reply)}
-        <p>If you have questions, simply reply to this email.</p>
+        ${
+          options?.attachmentDownloadUrl
+            ? `<p style="margin:18px 0 6px;"><strong>Attached document:</strong> ${escapeHtml(displayAttachmentName || "Download file")}</p>
+               ${ctaButton(`Download ${displayAttachmentName || "Attached File"}`, options.attachmentDownloadUrl)}`
+            : ""
+        }
+        <p style="margin-top:18px;">If you have questions, simply reply to this email.</p>
       `,
     }),
   });
@@ -482,22 +512,32 @@ export async function sendProjectDeliveryEmail(to: string, project: {
   clientName?: string | null;
   friendlyId: string;
   note?: string | null;
-  attachment: EmailAttachment;
+  attachment?: EmailAttachment | null;
+  attachmentDownloadUrl?: string | null;
+  attachmentFilename?: string | null;
 }) {
+  const displayAttachmentName = project.attachmentFilename || project.attachment?.filename || null;
+
   return sendEmail({
     from: `${BRAND_NAME} <${SUPPORT_EMAIL}>`,
     replyTo: SUPPORT_EMAIL,
     to,
     subject: `Completed file for ${project.friendlyId}`,
-    attachments: [project.attachment],
+    attachments: project.attachment ? [project.attachment] : undefined,
     html: brandedEmail({
-      preheader: `Your completed file for ${project.friendlyId} is attached.`,
-      title: "Completed file attached",
+      preheader: `Your completed file for ${project.friendlyId} is ready.`,
+      title: "Completed file ready",
       children: `
         <p>Hello ${escapeHtml(project.clientName || "there")},</p>
-        <p>Your completed file for project <strong>${escapeHtml(project.friendlyId)}</strong> is attached to this email.</p>
+        <p>Your completed file for project <strong>${escapeHtml(project.friendlyId)}</strong> is ready${project.attachment ? " and attached to this email" : ""}.</p>
         ${project.note ? messageCard(project.note) : ""}
-        <p>If you have questions or need a revision clarification, simply reply to this email.</p>
+        ${
+          project.attachmentDownloadUrl
+            ? `<p style="margin:18px 0 6px;"><strong>Completed document:</strong> ${escapeHtml(displayAttachmentName || "Download file")}</p>
+               ${ctaButton(`Download ${displayAttachmentName || "Completed File"}`, project.attachmentDownloadUrl)}`
+            : ""
+        }
+        <p style="margin-top:18px;">If you have questions or need a revision clarification, simply reply to this email.</p>
         ${ctaButton("Open dashboard", `${getSiteUrl()}/dashboard/downloads`)}
       `,
     }),

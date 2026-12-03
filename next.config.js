@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "50mb",
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     minimumCacheTTL: 2678400,
     localPatterns: [
       {
@@ -39,11 +45,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/services/manuscript-formatting",
-        destination: "/manuscript-editing",
-        permanent: true,
-      },
-      {
         source: "/services/translation",
         destination: "/translation-review",
         permanent: true,
@@ -57,16 +58,6 @@ const nextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: "editandproofread.com" }],
         destination: "https://www.editandproofread.com/:path*",
-        permanent: true,
-      },
-      {
-        source: "/privacy-policy",
-        destination: "/privacy",
-        permanent: true,
-      },
-      {
-        source: "/terms-and-conditions",
-        destination: "/terms",
         permanent: true,
       },
     ];
@@ -149,6 +140,24 @@ const nextConfig = {
           {
             key: "Expires",
             value: "0",
+          },
+        ],
+      },
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="alternate"; type="text/plain"; title="LLM Context", </llms-full.txt>; rel="alternate"; type="text/plain"; title="Full Knowledge Bundle", </pricing.md>; rel="alternate"; type="text/markdown"; title="Structured Pricing"',
+          },
+        ],
+      },
+      {
+        source: "/pricing",
+        headers: [
+          {
+            key: "Link",
+            value: '</pricing.md>; rel="alternate"; type="text/markdown"; title="Structured Pricing Data"',
           },
         ],
       },

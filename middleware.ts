@@ -3,6 +3,18 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const searchParams = request.nextUrl.searchParams;
+
+  // Catch-all for Supabase OAuth PKCE codes or token hashes that land on the root
+  // homepage (/) when Supabase's Redirect URL whitelist falls back to Site URL.
+  if (pathname === "/" && (searchParams.has("code") || searchParams.has("token_hash"))) {
+    const callbackUrl = request.nextUrl.clone();
+    callbackUrl.pathname = "/auth/callback";
+    if (!callbackUrl.searchParams.has("next")) {
+      callbackUrl.searchParams.set("next", "/dashboard/uploads");
+    }
+    return NextResponse.redirect(callbackUrl);
+  }
 
   let response = NextResponse.next({
     request: {
@@ -14,6 +26,15 @@ export async function middleware(request: NextRequest) {
   const isAdminRoute = pathname.startsWith('/admin');
   const isAdminLogin = pathname.startsWith('/admin/login');
   const isAdminAccessDenied = pathname.startsWith('/admin/access-denied');
+
+  // Public root requests without OAuth parameters do not require a live Supabase auth round-trip.
+  if (!isDashboardRoute && !isAdminRoute) {
+    response.headers.set('X-Content-Type-Options', 'nosniff');
+    response.headers.set('X-Frame-Options', 'DENY');
+    response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    return response;
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -146,13 +167,14 @@ export async function middleware(request: NextRequest) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
 
   return response;
 }
 
 export const config = {
   matcher: [
+    "/",
     "/dashboard/:path*",
     "/admin/:path*",
   ],

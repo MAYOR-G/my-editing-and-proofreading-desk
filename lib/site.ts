@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import {
   BRAND_NAME,
+  CAPTERRA_URL,
   COMPANY_ADDRESS,
   COMPANY_OFFICES,
   COMPANY_PHONE,
   COMPANY_PHONE_TEL,
+  CRUNCHBASE_URL,
   FACEBOOK_URL,
+  G2_URL,
+  GITHUB_URL,
+  GOOGLE_BUSINESS_PROFILE_URL,
+  GOOGLE_REVIEW_URL,
   INSTAGRAM_URL,
+  LINKEDIN_URL,
+  PRODUCT_HUNT_URL,
   SUPPORT_EMAIL,
+  TRUSTPILOT_URL,
 } from "@/lib/contact-info";
-import { SERVICE_OPTIONS } from "@/lib/pricing";
+import { SERVICE_OPTIONS, STANDARD_EDITORIAL_RATE } from "@/lib/pricing";
 import { seoServicePages } from "@/lib/seo-service-pages";
 
 export const PRODUCTION_SITE_URL = "https://www.editandproofread.com";
-export const SITE_LAST_MODIFIED = "2026-08-04";
+export const SITE_LAST_MODIFIED = "2026-12-03";
 
 function normalizePath(path = "/") {
   if (!path || path === "/") return "/";
@@ -33,7 +42,20 @@ export const siteConfig = {
   contactPhoneTel: COMPANY_PHONE_TEL,
   address: COMPANY_ADDRESS,
   offices: COMPANY_OFFICES,
-  socialLinks: [FACEBOOK_URL, INSTAGRAM_URL],
+  // Ready for official directory and profile verification URLs (G2, Capterra, Crunchbase, Product Hunt, GitHub, etc.)
+  socialLinks: [
+    FACEBOOK_URL,
+    INSTAGRAM_URL,
+    GOOGLE_BUSINESS_PROFILE_URL,
+    GOOGLE_REVIEW_URL,
+    TRUSTPILOT_URL,
+    LINKEDIN_URL,
+    G2_URL,
+    CAPTERRA_URL,
+    CRUNCHBASE_URL,
+    PRODUCT_HUNT_URL,
+    GITHUB_URL,
+  ].filter(Boolean),
 };
 
 export const siteAuthor = {
@@ -76,6 +98,7 @@ type PageMetadataInput = {
   title: string;
   description: string;
   path?: string;
+  canonicalPath?: string;
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
@@ -86,12 +109,14 @@ export function buildPageMetadata({
   title,
   description,
   path = "/",
+  canonicalPath,
   image = siteConfig.defaultOgImage,
   imageAlt = siteConfig.defaultOgImageAlt,
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
+  const canonicalUrl = absoluteUrl(canonicalPath ?? path);
   const imageUrl = assetUrl(image);
 
   return {
@@ -99,23 +124,12 @@ export function buildPageMetadata({
     description,
     metadataBase: new URL(siteConfig.siteUrl),
     alternates: {
-      canonical: url,
-      languages: {
-        "en-US": url,
-        "en-GB": url,
-        "en-CA": url,
-        "en-AE": url,
-        "en-NG": url,
-        "en-CN": url,
-        "zh-CN": url,
-        "en": url,
-        "x-default": url,
-      },
+      canonical: canonicalUrl,
     },
     openGraph: {
       title,
       description,
-      url,
+      url: canonicalUrl,
       siteName: siteConfig.siteName,
       images: [
         {
@@ -142,13 +156,6 @@ export function buildPageMetadata({
     robots: {
       index: !noIndex,
       follow: !noIndex,
-      googleBot: {
-        index: !noIndex,
-        follow: !noIndex,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
     },
   };
 }
@@ -171,21 +178,22 @@ export function organizationJsonLd() {
     name: siteConfig.siteName,
     url: siteConfig.siteUrl,
     logo: assetUrl("/assets/logo.png"),
-    email: siteConfig.contactEmail,
-    telephone: siteConfig.contactPhoneTel,
+    email: "support@business.editandproofread.com",
+    telephone: "+1-408-872-8603",
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: siteConfig.contactEmail,
-        telephone: siteConfig.contactPhoneTel,
+        email: "support@business.editandproofread.com",
+        telephone: "+1-408-872-8603",
         availableLanguage: ["English"],
         areaServed: ["Worldwide", "US", "GB", "CA", "AE", "NG", "CN", "AU", "EU"],
       },
       {
         "@type": "ContactPoint",
         contactType: "editorial desk",
-        email: siteConfig.contactEmail,
+        email: "support@business.editandproofread.com",
+        telephone: "+1-408-872-8603",
         availableLanguage: ["English"],
         areaServed: ["United Kingdom", "United States", "Canada", "United Arab Emirates", "Nigeria", "China", "Worldwide"],
       },
@@ -238,9 +246,7 @@ export function organizationJsonLd() {
     ],
   };
 
-  if (siteConfig.socialLinks.length > 0) {
-    organization.sameAs = siteConfig.socialLinks;
-  }
+  organization.sameAs = siteConfig.socialLinks;
 
   return organization;
 }
@@ -396,8 +402,16 @@ export function professionalServiceJsonLd() {
   };
 }
 
-export function serviceJsonLd(service: { name: string; description: string; slug: string; path?: string; serviceType?: string }) {
+export function serviceJsonLd(service: {
+  name: string;
+  description: string;
+  slug: string;
+  path?: string;
+  serviceType?: string;
+  rate?: number;
+}) {
   const path = service.path ?? `/services/${service.slug}`;
+  const unitPrice = service.rate ?? STANDARD_EDITORIAL_RATE;
 
   return {
     "@context": "https://schema.org",
@@ -412,6 +426,45 @@ export function serviceJsonLd(service: { name: string; description: string; slug
     },
     areaServed: "Worldwide",
     mainEntityOfPage: absoluteUrl(path),
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: unitPrice,
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl("/pricing"),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: unitPrice,
+        priceCurrency: "USD",
+        unitText: "word",
+      },
+    },
+  };
+}
+
+export function webApplicationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${siteConfig.siteUrl}/ai-editing-tool#webapp`,
+    name: "Free AI Grammar Checker and Editing Assistant",
+    url: `${siteConfig.siteUrl}/ai-editing-tool`,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
+    description: "Paste or upload your draft for a free first-pass grammar and clarity check (up to 1,000 words), or request a free 300-word human sample edit when the document matters.",
+    offers: {
+      "@type": "Offer",
+      name: "Free 1,000-Word AI First-Pass Trial & Free 300-Word Human Sample Edit",
+      description: "Complimentary browser-based grammar and clarity first pass up to 1,000 words, plus optional free 300-word human editorial sample.",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${siteConfig.siteUrl}/ai-editing-tool`,
+    },
+    provider: {
+      "@id": `${siteConfig.siteUrl}/#organization`,
+    },
   };
 }
 
@@ -420,6 +473,9 @@ export function blogPostingJsonLd(post: {
   excerpt: string;
   slug: string;
   author: string;
+  reviewer?: string;
+  editorialDesk?: string;
+  styleStandards?: string[];
   datePublished: string;
   dateUpdated: string;
   heroImage: string;
@@ -430,11 +486,25 @@ export function blogPostingJsonLd(post: {
   metaDescription?: string;
 }) {
   const url = absoluteUrl(`/blog/${post.slug}`);
-  const textBlocks = post.body?.flatMap((section) => [
+  function flattenText(node: unknown): string {
+    if (!node) return "";
+    if (typeof node === "string") return node;
+    if (Array.isArray(node)) return node.map(flattenText).join(" ");
+    if (typeof node === "object" && "text" in node && typeof (node as { text: unknown }).text === "string") {
+      return (node as { text: string }).text;
+    }
+    return "";
+  }
+
+  const textBlocks = post.body?.flatMap((section: Record<string, unknown>) => [
     section.heading,
-    ...section.paragraphs.flat(),
-    ...(section.bullets?.flat() ?? []),
-    ...(section.numberedSteps?.flat() ?? []),
+    flattenText(section.paragraphs),
+    flattenText(section.bullets),
+    flattenText(section.numberedSteps),
+    section.callout ? flattenText([((section.callout as Record<string, unknown>).title), ((section.callout as Record<string, unknown>).text)]) : "",
+    section.checklist ? flattenText([((section.checklist as Record<string, unknown>).title), ((section.checklist as Record<string, unknown>).items)]) : "",
+    section.table ? flattenText([((section.table as Record<string, unknown>).headers), ((section.table as Record<string, unknown>).rows)]) : "",
+    section.trackedChanges ? flattenText(Object.values(section.trackedChanges as Record<string, unknown>)) : "",
   ]) ?? [];
   const wordCount = textBlocks
     .map((block) => typeof block === "string" ? block : "")
@@ -443,12 +513,29 @@ export function blogPostingJsonLd(post: {
     .split(/\s+/)
     .filter(Boolean).length;
 
+  const slugTopic = post.slug.replace(/-/g, " ");
+  const keywordSet = Array.from(
+    new Set(
+      [
+        post.category,
+        slugTopic,
+        ...(post.styleStandards ?? []),
+        "human editing",
+        "proofreading",
+      ].filter((value): value is string => Boolean(value))
+    )
+  );
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: post.title,
-    description: post.excerpt,
-    mainEntityOfPage: url,
+    description: post.metaDescription || post.excerpt,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+    },
     url,
     image: {
       "@type": "ImageObject",
@@ -458,16 +545,39 @@ export function blogPostingJsonLd(post: {
     datePublished: post.datePublished,
     dateModified: post.dateUpdated,
     articleSection: post.category,
-    keywords: [post.category, "editing", "proofreading", "professional editing services"].filter(Boolean),
+    keywords: keywordSet,
     wordCount: wordCount > 0 ? wordCount : undefined,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "article h2", "article section > div > p:first-child"],
+    },
     author: {
       "@type": "Organization",
       "@id": `${siteConfig.siteUrl}/#organization`,
-      name: siteConfig.siteName,
-      url: siteConfig.siteUrl,
+      name: post.author || "My Editing and Proofreading Desk",
+      url: `${siteConfig.siteUrl}/editors`,
     },
+    ...(post.reviewer || post.editorialDesk
+      ? {
+          reviewedBy: {
+            "@type": "Organization",
+            name: post.reviewer || post.editorialDesk,
+            url: `${siteConfig.siteUrl}/editors`,
+            parentOrganization: {
+              "@id": `${siteConfig.siteUrl}/#organization`,
+            },
+          },
+        }
+      : {}),
     publisher: {
+      "@type": "Organization",
       "@id": `${siteConfig.siteUrl}/#organization`,
+      name: "My Editing and Proofreading Desk",
+      url: siteConfig.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: assetUrl("/assets/logo.png"),
+      },
     },
     inLanguage: "en-US",
   };

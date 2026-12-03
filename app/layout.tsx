@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { OAuthRedirectWatcher } from "@/components/OAuthRedirectWatcher";
 import { TawkWidget } from "@/components/TawkWidget";
-import { buildPageMetadata, jsonLdScript, organizationJsonLd, siteConfig, siteNavigationJsonLd, websiteJsonLd } from "@/lib/site";
+import { buildPageMetadata, organizationJsonLd, siteConfig, siteNavigationJsonLd, websiteJsonLd } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -26,7 +28,10 @@ export const metadata: Metadata = {
     ],
     shortcut: "/assets/logo.png",
     apple: "/assets/logo.png",
-  }
+  },
+  other: {
+    "trustpilot-one-time-domain-verification-id": "5957a02b-9c29-4b7f-9106-c65c67cdf12b",
+  },
 };
 
 export default function RootLayout({
@@ -37,15 +42,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLdScript([
+        <JsonLd
+          data={[
             organizationJsonLd(),
             websiteJsonLd(),
             siteNavigationJsonLd(),
-          ])}
+          ]}
         />
         {children}
+        <OAuthRedirectWatcher />
         <TawkWidget />
       </body>
     </html>

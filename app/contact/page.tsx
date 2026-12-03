@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactVisual } from "@/components/EditorialVisuals";
+import { JsonLd } from "@/components/JsonLd";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { ContactForm } from "@/components/ContactForm";
 import { FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
@@ -8,15 +9,17 @@ import {
   COMPANY_PHONE,
   COMPANY_PHONE_TEL,
   FACEBOOK_URL,
+  GOOGLE_BUSINESS_PROFILE_URL,
+  GOOGLE_REVIEW_URL,
   INSTAGRAM_URL,
   SUPPORT_EMAIL,
 } from "@/lib/contact-info";
-import { buildPageMetadata } from "@/lib/site";
+import { buildPageMetadata, webPageJsonLd } from "@/lib/site";
 import { Building2, Globe2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Our Global Editing Desks | US, UK, Canada, UAE, China, & Africa",
-  description: "Get in touch with our global editorial desks in the US, UK, Canada, UAE, China, and Nigeria. Reach out for custom quotes, thesis proofreading, SCI journal editing, and corporate document support.",
+  title: "Contact My Editing and Proofreading Desk",
+  description: "Ask for a custom quote or send a question about thesis editing, proofreading, formatting or business documents. Uploads are open 24/7.",
   path: "/contact",
 });
 
@@ -29,6 +32,13 @@ export default function ContactPage() {
       visual={<ContactVisual />}
       seoPath="/contact"
     >
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/contact",
+          name: "Contact My Editing and Proofreading Desk",
+          description: "Ask for a custom quote or send a question about thesis editing, proofreading, formatting or business documents. Uploads are open 24/7.",
+        })}
+      />
       <section className="bg-canvas px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           {/* ─── Contact Info & Form Grid ─── */}
@@ -87,6 +97,28 @@ export default function ContactPage() {
                       <InstagramIcon className="h-3.5 w-3.5 text-primary" />
                       <span>Instagram</span>
                     </a>
+                    {GOOGLE_BUSINESS_PROFILE_URL ? (
+                      <a
+                        href={GOOGLE_BUSINESS_PROFILE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary/20 bg-canvas px-4 text-xs font-semibold text-ink shadow-sm transition duration-200 ease-premium-out hover:border-primary/40 hover:text-primary active:scale-[0.98]"
+                      >
+                        <Globe2 className="h-3.5 w-3.5 text-primary" />
+                        <span>Find us on Google</span>
+                      </a>
+                    ) : null}
+                    {GOOGLE_REVIEW_URL ? (
+                      <a
+                        href={GOOGLE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary/20 bg-canvas px-4 text-xs font-semibold text-ink shadow-sm transition duration-200 ease-premium-out hover:border-primary/40 hover:text-primary active:scale-[0.98]"
+                      >
+                        <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                        <span>Review us on Google</span>
+                      </a>
+                    ) : null}
                   </div>
                 </div>
 
