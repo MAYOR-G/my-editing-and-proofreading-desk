@@ -30,6 +30,21 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/services/manuscript-formatting",
+        destination: "/document-formatting",
+        permanent: true,
+      },
+      {
+        source: "/privacy-policy",
+        destination: "/privacy",
+        permanent: true,
+      },
+      {
+        source: "/terms-and-conditions",
+        destination: "/terms",
+        permanent: true,
+      },
+      {
         source: "/services/academic-editing",
         destination: "/academic-proofreading",
         permanent: true,
@@ -158,6 +173,15 @@ const nextConfig = {
           {
             key: "Link",
             value: '</pricing.md>; rel="alternate"; type="text/markdown"; title="Structured Pricing Data"',
+          },
+        ],
+      },
+      {
+        source: "/pricing.md",
+        headers: [
+          {
+            key: "Link",
+            value: '<https://www.editandproofread.com/pricing>; rel="canonical"',
           },
         ],
       },

@@ -17,10 +17,29 @@ type BlogPostPageProps = {
 };
 
 function RichText({ content }: { content: BlogRichText }) {
+  // Older articles contain a small amount of Markdown inside string parts.
+  // Render only supported inline syntax as React nodes; never inject HTML.
+  function renderInline(value: string, key: string) {
+    const tokens = value.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
+    return tokens.map((token, index) => {
+      const tokenKey = `${key}-${index}`;
+      const link = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+      if (link) {
+        return <a key={tokenKey} href={link[2]} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline decoration-primary/25 underline-offset-4">{link[1]}</a>;
+      }
+      if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+        return <strong key={tokenKey}>{token.slice(2, -2)}</strong>;
+      }
+      if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
+        return <code key={tokenKey}>{token.slice(1, -1)}</code>;
+      }
+      return token;
+    });
+  }
   return (
     <>
       {content.map((part, index) => (
-        typeof part === "string" ? part : (
+        typeof part === "string" ? renderInline(part, String(index)) : (
           <Link
             key={`${part.href}-${index}`}
             href={part.href}

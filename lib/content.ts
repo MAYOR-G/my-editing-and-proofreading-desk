@@ -157,7 +157,11 @@ export const faqSections = [
     items: [
       {
         question: "How is pricing calculated?",
-        answer: "Pricing is based on the service selected, the word count detected from the uploaded file, and the available turnaround. The calculator provides an estimate before upload. Processing fees, where applicable, are shown at the final payment step rather than hidden in the initial rate."
+        answer: "Pricing is based on the selected service, the word count detected from the uploaded file, and the eligible turnaround. The $10 minimum applies to small orders. A 5% processing fee is added to the editorial subtotal at checkout. For example, 1,000 words of Editing at 24 hours is $34 before the fee, or $35.70 in total."
+      },
+      {
+        question: "Can a 10,000-word dissertation be edited in 48 hours?",
+        answer: "The automatic calculator allows 48 hours for a document of exactly 10,000 words. More than 10,000 words requires a longer eligible turnaround. For a full dissertation, confirm the exact scope, files, and deadline before checkout so the editorial plan is realistic."
       },
       {
         question: "How long will editing take?",
@@ -170,6 +174,10 @@ export const faqSections = [
       {
         question: "Can I request a quote before uploading?",
         answer: "Yes. Use the pricing calculator for an initial estimate or contact support with the document type, approximate word count, required service, and deadline. A final price may still depend on the uploaded file and the level of work it requires."
+      },
+      {
+        question: "Can I request a free sample edit?",
+        answer: "Yes. You can request a complimentary 300-word human sample edit before placing a paid order. Use the sample-edit request on the contact page or the sample option in the submission flow. Do not paste confidential unpublished material into the separate free AI tool."
       }
     ]
   },

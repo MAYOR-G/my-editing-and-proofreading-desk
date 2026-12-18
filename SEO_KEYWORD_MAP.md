@@ -2,6 +2,15 @@
 
 Updated: 18 July 2026. Each indexable URL has one primary intent. Keywords describe page ownership, not a requirement to repeat exact phrases unnaturally.
 
+December 2026 editorial queue (unpublished; add to the indexable map only after human review):
+
+| Proposed URL | Primary intent | Distinction from existing guides |
+| --- | --- | --- |
+| `/blog/double-anonymous-peer-review-manuscript-preparation` | Anonymize journal submission files | File properties, self-citations and reviewer-facing package; existing manuscript checklist covers general editing. |
+| `/blog/dissertation-word-count-rules` | Decide which dissertation sections count | University counting rules versus service quote; existing dissertation guides cover proofreading workflow. |
+| `/blog/journal-submission-cover-letter-template` | Draft a journal cover letter | Editable pitch and author declarations; existing reviewer-response guide covers the later revision stage. |
+| `/blog/shorten-research-abstract-250-words` | Reduce an abstract to a target limit | Evidence-preserving editing method; existing manuscript guides cover full-paper preparation. |
+
 | URL | Primary topic / query | Secondary topics | Intent | Page type | Cannibalisation note | Action |
 |---|---|---|---|---|---|---|
 | `/` | professional editing and proofreading services | human editors, online editing, secure upload | Commercial | Homepage | Broad brand/category owner; `/services` must remain comparison intent | Keep as main commercial hub |

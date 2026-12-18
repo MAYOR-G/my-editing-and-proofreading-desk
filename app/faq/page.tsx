@@ -7,6 +7,22 @@ import { FaqVisual } from "@/components/EditorialVisuals";
 import { faqSections } from "@/lib/content";
 import { buildPageMetadata, faqPageJsonLd, webPageJsonLd } from "@/lib/site";
 
+const answerLinks: Record<string, Array<{ href: string; label: string }>> = {
+  "What is the difference between editing and proofreading?": [{ href: "/blog/editing-vs-proofreading", label: "Compare editing and proofreading" }],
+  "What does academic editing include?": [{ href: "/academic-proofreading", label: "Academic editing scope" }],
+  "Can you edit a thesis or dissertation?": [{ href: "/thesis-editing", label: "Thesis editing" }, { href: "/dissertation-proofreading", label: "Dissertation proofreading" }],
+  "Can you edit a research paper before journal submission?": [{ href: "/manuscript-editing", label: "Manuscript editing" }],
+  "How is pricing calculated?": [{ href: "/pricing", label: "Check the pricing calculator" }],
+  "How long will editing take?": [{ href: "/pricing", label: "See eligible turnaround options" }],
+  "Why do documents above 50,000 words require a custom review?": [{ href: "/contact", label: "Ask for a custom quote" }],
+  "Can I request a quote before uploading?": [{ href: "/pricing", label: "Estimate your price" }, { href: "/contact", label: "Ask a question" }],
+  "Can I request a free sample edit?": [{ href: "/contact?type=sample-edit", label: "Request a sample edit" }, { href: "/submit?sample=true", label: "Use the sample submission option" }],
+  "How do I upload my document?": [{ href: "/submit", label: "Start a secure submission" }],
+  "Is my document confidential?": [{ href: "/privacy", label: "Read the privacy policy" }],
+  "Will an editor rewrite my work for me?": [{ href: "/editorial-policy", label: "Read the editorial policy" }],
+  "How do I contact support?": [{ href: "/contact", label: "Contact support" }],
+};
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Editing Services FAQs | Common Proofreading Questions",
   description: "Get answers to common questions about document uploads, pricing, turnaround times, confidentiality, and our professional editing process.",
@@ -54,7 +70,7 @@ export default function FaqPage() {
                 >
                   {section.title}
                 </h2>
-                <AnimatedAccordion items={section.items} tone="card" />
+                <AnimatedAccordion items={section.items.map((item) => ({ ...item, links: answerLinks[item.question] }))} tone="card" />
               </section>
             ))}
           </div>

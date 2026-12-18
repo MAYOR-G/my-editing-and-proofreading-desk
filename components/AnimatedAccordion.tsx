@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 type AccordionItem = {
   question: string;
   answer: string;
+  links?: Array<{ href: string; label: string }>;
 };
 
 type AnimatedAccordionProps = {
@@ -55,6 +57,7 @@ function AccordionRow({
               <p className="max-w-3xl text-sm leading-7 text-body sm:text-base">
                 {item.answer}
               </p>
+              {item.links && <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">{item.links.map((link) => <Link key={link.href} href={link.href} tabIndex={isOpen ? undefined : -1} className="font-medium text-primary underline underline-offset-4">{link.label}</Link>)}</div>}
             </div>
           </div>
         </div>
@@ -104,6 +107,7 @@ function AccordionRow({
               <p className={`max-w-2xl text-base font-light leading-7 ${isDark ? "text-ivory/70" : "text-body"}`}>
                 {item.answer}
               </p>
+              {item.links && <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">{item.links.map((link) => <Link key={link.href} href={link.href} tabIndex={isOpen ? undefined : -1} className="font-medium text-primary underline underline-offset-4">{link.label}</Link>)}</div>}
             </div>
           </div>
         </div>

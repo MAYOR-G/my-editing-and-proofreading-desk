@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { LogoutButton } from "@/components/LogoutButton";
+import { MobileDashboardMenu } from "@/components/MobileDashboardMenu";
 
 const nav = [
   { href: "/dashboard/overview", label: "Overview" },
@@ -58,33 +59,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 border-b border-hairline bg-ivory/90 px-4 py-4 backdrop-blur-xl sm:px-8">
           <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4">
             <div className="flex min-w-0 items-center justify-start gap-2 sm:gap-3">
-              <details className="group relative lg:hidden">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-hairline bg-ivory/70 px-4 text-sm text-charcoal/70 transition duration-200 ease-premium-out hover:border-primary hover:text-ink active:scale-[0.98]">
-                  Menu
-                </summary>
-                <div className="absolute right-0 top-full mt-3 w-[min(19rem,calc(100vw-2.5rem))] border border-ink/10 bg-ivory p-2 shadow-[0_24px_80px_rgba(17,17,15,0.12)]">
-                  {nav.map((item) => {
-                    const isActive = pathname === item.href;
-                    return (
-                      <Link 
-                        key={item.href} 
-                        href={item.href} 
-                        className={`block border-b border-ink/10 px-4 py-3 text-sm last:border-b-0 transition hover:bg-paper ${
-                          isActive ? "bg-primary/10 text-ink" : "text-ink"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                  <div className="mt-2 border-t border-ink/10 pt-2">
-                     <Link href="/" className="block px-4 py-3 text-sm text-charcoal/70 transition hover:bg-paper">Return to website</Link>
-                     <LogoutButton className="block w-full px-4 py-3 text-left text-sm text-charcoal/70 transition hover:bg-paper hover:text-status-danger disabled:cursor-wait disabled:opacity-60">
-                       Sign out
-                     </LogoutButton>
-                  </div>
-                </div>
-              </details>
+              <MobileDashboardMenu nav={nav} mode="user" label="Menu" />
               <Link href="/dashboard/uploads" className="inline-flex min-h-11 items-center justify-center rounded-full bg-cta px-4 text-sm font-medium text-white shadow-[0_14px_32px_rgba(31,143,90,0.16)] transition duration-200 ease-premium-out hover:bg-cta-active active:scale-[0.98] sm:px-5">
                 New project
               </Link>

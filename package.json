@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "test:seo": "node scripts/seo-regression.mjs"
+    "test:seo": "node scripts/seo-regression.mjs",
+    "test:pricing": "node --experimental-strip-types scripts/pricing-regression.mjs",
+    "test:article-links": "node scripts/check-article-links.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

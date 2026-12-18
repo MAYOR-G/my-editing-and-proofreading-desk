@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [...staticRoutes, ...seoServiceRoutes, ...paginatedBlogRoutes, ...blogRoutes].map((route) => ({
-    url: route.path === "/" ? absoluteUrl(route.path).replace(/\/$/, "") : absoluteUrl(route.path),
+    url: absoluteUrl(route.path),
     lastModified: route.lastModified ? new Date(`${route.lastModified}T00:00:00.000Z`) : undefined,
   }));
 }

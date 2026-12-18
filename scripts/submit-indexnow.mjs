@@ -2,6 +2,8 @@ const host = "www.editandproofread.com";
 const siteOrigin = `https://${host}`;
 const key = process.env.INDEXNOW_KEY?.trim();
 const rawUrls = process.argv.slice(2);
+const excludedPaths = ["/admin", "/api", "/auth", "/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/indexnow-key"];
+const utilityPaths = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/pricing.md"]);
 
 if (!key || !/^[A-Za-z0-9-]{8,128}$/.test(key)) {
   console.error("Set a valid INDEXNOW_KEY before submitting URLs.");
@@ -13,9 +15,17 @@ if (rawUrls.length === 0) {
   process.exit(1);
 }
 
-const urlList = [...new Set(rawUrls.map((value) => new URL(value, siteOrigin)).filter((url) => url.protocol === "https:" && url.hostname === host).map((url) => url.href))];
+const urlList = [...new Set(rawUrls.map((value) => new URL(value, siteOrigin)).filter((url) =>
+  url.protocol === "https:" &&
+  url.hostname === host &&
+  !url.search &&
+  !url.hash &&
+  (url.pathname === "/" || !url.pathname.endsWith("/")) &&
+  !excludedPaths.some((path) => url.pathname === path || url.pathname.startsWith(`${path}/`)) &&
+  !utilityPaths.has(url.pathname)
+).map((url) => url.href))];
 if (urlList.length !== rawUrls.length) {
-  console.error(`Every URL must use the canonical origin ${siteOrigin}.`);
+  console.error(`Every URL must be a unique public HTML URL on ${siteOrigin}, without query parameters or fragments.`);
   process.exit(1);
 }
 

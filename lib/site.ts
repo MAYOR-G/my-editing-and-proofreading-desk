@@ -87,7 +87,8 @@ const serviceOfferCatalog = SERVICE_OPTIONS.map((service) => ({
 }));
 
 export function absoluteUrl(path = "/") {
-  return `${siteConfig.siteUrl}${normalizePath(path)}`;
+  const normalizedPath = normalizePath(path);
+  return normalizedPath === "/" ? siteConfig.siteUrl : `${siteConfig.siteUrl}${normalizedPath}`;
 }
 
 export function assetUrl(path: string) {

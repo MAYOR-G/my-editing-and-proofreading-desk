@@ -342,7 +342,7 @@ export const blog2027SeoGeoPostsPart2: BlogPost[] = [
             "Every spring and summer, thousands of PhD and Master's candidates across North America, the United Kingdom, and Australia miss their target convocation window—not because their empirical research failed, but because they underestimated the administrative and editorial lead time required between supervisor sign-off and final Electronic Thesis and Dissertation (ETD) deposit.",
           ],
           [
-            "Inmost universities, your defense date or final deposit deadline is **not** the date you finish writing. Graduate schools typically require your complete examination copy to be distributed to your doctoral committee or internal/external viva examiners **3 to 6 weeks prior to the defense**, followed by a tight post-defense window to execute minor corrections and pass the graduate school's technical format audit.",
+            "In most universities, your defense date or final deposit deadline is **not** the date you finish writing. Graduate schools typically require your complete examination copy to be distributed to your doctoral committee or internal/external viva examiners **3 to 6 weeks prior to the defense**, followed by a tight post-defense window to execute minor corrections and pass the graduate school's technical format audit.",
           ],
           [
             "Whether you are targeting a **Spring 2027 (May/June) graduation**, a **Summer 2027 (August/September) UK Master's or doctoral submission**, or an **Australian Semester 1 / Semester 2 examination deposit**, work backward using the regional milestone calendar below—and reserve your human ",
@@ -405,7 +405,7 @@ export const blog2027SeoGeoPostsPart2: BlogPost[] = [
         paragraphs: [
           [
             "While your university graduate school's specific template always takes legal precedence over generic style manuals, 95% of formatting rejections at the repository desk stem from violating standard regional geometry, pagination, or archival PDF rules. Standard repository guidelines—such as the ",
-            { text: "ProQuest Dissertations & Theses Global Author Submission Guide", href: "https://about.proquest.com/en/dissertations/author-guide/", external: true },
+            { text: "ProQuest manuscript preparation guide", href: "https://about.proquest.com/globalassets/proquest/files/pdf-files/preparing-your-manuscript.pdf", external: true },
             " used across US and Canadian universities—enforce strict embedding and margin clearances so documents remain readable across digital and print-on-demand formats.",
           ],
           [

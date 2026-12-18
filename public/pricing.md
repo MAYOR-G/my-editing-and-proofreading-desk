@@ -1,7 +1,7 @@
 # Pricing — My Editing and Proofreading Desk
 
 Official URL: https://www.editandproofread.com/pricing  
-Last Updated: 2026-12-03  
+Last Updated: 2026-12-18
 Currency: USD  
 Minimum Order: $10.00  
 Automatic Calculator Cap: 50,000 words (manuscripts above 50,000 words receive a custom quote and timeline via https://www.editandproofread.com/contact)  
@@ -45,8 +45,11 @@ Rates below apply to standard editorial services ($0.030/word base). Specialty s
   - 5% checkout processing fee: $4.03
   - Final verified total: $84.53
 - **10,000-word Master's dissertation chapter (Academic Editing, 7-day turnaround):**
-  - Standard base reference ($0.030/word): $300.00 before turnaround adjustment (actual calculator rate scales down on longer turnarounds)
-- **50,000+ word PhD thesis:**
+  - Standard base reference: $0.030 / word; actual 7-day effective rate: $0.025 / word
+  - Editorial subtotal: $250.00
+  - 5% checkout processing fee: $12.50
+  - Final verified total: $262.50
+- **More than 50,000-word PhD thesis:**
   - Eligible for custom timeline and milestone quote via https://www.editandproofread.com/contact
 
 ## Free Trials & Lead Magnets
